@@ -1,0 +1,13 @@
+AddType application/octet-stream .deb
+AddType text/plain .list
+AddType application/x-gzip .gz
+AddType application/json .json
+
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>
+
+<FilesMatch "\.(deb|gz)$">
+    Header set Content-Disposition "attachment"
+</FilesMatch>

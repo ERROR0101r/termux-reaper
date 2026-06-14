@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termux Reaper 🔥 KHATARNAK Package Repository</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{background:#0a0e1a;color:#e0e0e0;font-family:system-ui,-apple-system,sans-serif;min-height:100vh;}
+        .matrix-bg{position:fixed;top:0;left:0;width:100%;height:100%;background:repeating-linear-gradient(0deg,rgba(100,255,200,0.02) 0px,rgba(100,255,200,0.02) 2px,transparent 2px,transparent 8px);pointer-events:none;z-index:0;}
+        .container{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:20px;}
+        header{text-align:center;padding:40px 0;border-bottom:2px solid #64ffda;margin-bottom:40px;}
+        h1{font-size:3rem;background:linear-gradient(135deg,#64ffda,#4a90e2);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-1px;}
+        .subtitle{color:#8892b0;margin-top:10px;}
+        .stats{display:flex;justify-content:center;gap:30px;margin:30px 0;flex-wrap:wrap;}
+        .stat-card{background:#0f1420;border:1px solid #1a2a3a;padding:20px 30px;border-radius:12px;text-align:center;}
+        .stat-number{font-size:2.5rem;font-weight:bold;color:#64ffda;}
+        .section{background:#0f1420;border:1px solid #1a2a3a;border-radius:12px;margin-bottom:30px;overflow:hidden;}
+        .section-title{background:#111827;padding:15px 20px;font-weight:600;font-size:1.2rem;border-bottom:1px solid #1a2a3a;}
+        .section-content{padding:20px;}
+        code{background:#0a0e1a;color:#64ffda;padding:12px;display:block;border-radius:8px;margin:10px 0;font-family:'Courier New',monospace;overflow-x:auto;border:1px solid #1a2a3a;}
+        .package-list{display:flex;flex-direction:column;gap:15px;}
+        .package-item{background:#0a0e1a;border:1px solid #1a2a3a;border-radius:10px;padding:15px;transition:all 0.2s;}
+        .package-item:hover{border-color:#64ffda;transform:translateX(5px);}
+        .package-name{font-size:1.2rem;font-weight:600;color:#64ffda;}
+        .package-version{color:#ffaa44;font-size:0.85rem;margin-left:12px;}
+        .package-desc{color:#8892b0;margin-top:6px;font-size:0.9rem;}
+        .package-size{color:#6c7a91;font-size:0.8rem;margin-top:6px;}
+        button{background:#1a2a3a;color:#64ffda;border:none;padding:6px 14px;border-radius:6px;cursor:pointer;font-family:monospace;font-size:0.8rem;margin-top:10px;margin-right:8px;transition:all 0.2s;}
+        button:hover{background:#64ffda;color:#0a0e1a;}
+        .btn-download{background:#4a90e2;color:white;padding:6px 14px;border-radius:6px;text-decoration:none;font-size:0.8rem;display:inline-block;margin-top:10px;}
+        .btn-download:hover{background:#357abd;}
+        .toast{position:fixed;bottom:20px;right:20px;background:#28a745;color:white;padding:12px 24px;border-radius:8px;z-index:1000;}
+        footer{text-align:center;padding:30px;border-top:1px solid #1a2a3a;margin-top:40px;color:#6c7a91;}
+        @media(max-width:768px){h1{font-size:2rem;}.stat-card{padding:12px 20px;}.stat-number{font-size:1.5rem;}code{font-size:0.75rem;}}
+    </style>
+</head>
+<body>
+<div class="matrix-bg"></div>
+<div class="container">
+    <header>
+        <h1>🔥 Termux Reaper 🔥</h1>
+        <p class="subtitle">APT Package Repository for Termux</p>
+        <div style="display:inline-block;background:rgba(100,255,200,0.1);color:#64ffda;padding:4px 12px;border-radius:20px;font-size:0.75rem;margin-top:12px;">● Active Repository</div>
+    </header>
+
+    <div class="stats">
+        <div class="stat-card"><div class="stat-number" id="packageCount">0</div><div>Packages</div></div>
+        <div class="stat-card"><div class="stat-number">APT</div><div>Repository Type</div></div>
+        <div class="stat-card"><div class="stat-number">Termux</div><div>Compatible</div></div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">⚡ Add Repository</div>
+        <div class="section-content">
+            <p>Run these commands in Termux:</p>
+            <code id="cmd1">echo "deb https://ERROR0101r.github.io/termux-reaper/ stable main" >> $PREFIX/etc/apt/sources.list</code>
+            <button onclick="copyText('cmd1')">Copy Command</button>
+            <code id="cmd2">pkg update</code>
+            <button onclick="copyText('cmd2')">Copy Command</button>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">🚀 Install Packages</div>
+        <div class="section-content">
+            <p>After adding repository:</p>
+            <code id="cmd3">pkg install &lt;package-name&gt;</code>
+            <button onclick="copyText('cmd3')">Copy Command</button>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">📦 Available Packages</div>
+        <div class="section-content">
+            <div id="packageList" class="package-list">Loading packages...</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">📖 Quick Guide</div>
+        <div class="section-content">
+            <p><strong>Step 1:</strong> Add repository</p>
+            <p><strong>Step 2:</strong> Run <code>pkg update</code></p>
+            <p><strong>Step 3:</strong> Run <code>pkg install package-name</code></p>
+            <p><strong>Step 4:</strong> Run your package</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>🔥 <strong>Termux Reaper</strong> — KHATARNAK Package Repository 🔥</p>
+        <p style="margin-top:8px;font-size:0.8rem;">Termux | Kali Linux | Debian | Ubuntu</p>
+        <p style="margin-top:15px;font-size:0.7rem;">Maintained by ERROR0101r</p>
+    </footer>
+</div>
+
+<div id="toast" style="display:none;position:fixed;bottom:20px;right:20px;background:#28a745;color:white;padding:10px20px;border-radius:8px;z-index:1000;"></div>
+
+<script>
+function copyText(id){
+    var text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text);
+    var btn = event.target;
+    var original = btn.innerText;
+    btn.innerText = '✓ Copied!';
+    setTimeout(function(){ btn.innerText = original; }, 2000);
+}
+
+fetch('packages.json')
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById('packageCount').innerText = data.packages.length;
+        let html = '';
+        data.packages.forEach(pkg => {
+            let name = pkg.replace('_2.0.0_all', '').replace('_2.0.0', '');
+            html += `
+                <div class="package-item">
+                    <div>
+                        <span class="package-name">🔸 ${name}</span>
+                        <span class="package-version">v2.0.0</span>
+                    </div>
+                    <div class="package-desc">KHATARNAK Password Generator - Crypto-grade randomness</div>
+                    <div class="package-size">Size: ~12 KB</div>
+                    <div>
+                        <code id="pkg-${name}" style="display:inline-block;padding:6px 12px;font-size:0.75rem;">pkg install ${name}</code>
+                        <button onclick="copyText('pkg-${name}')">Copy</button>
+                        <a href="debs/${pkg}.deb" class="btn-download" download>Download .deb</a>
+                    </div>
+                </div>
+            `;
+        });
+        document.getElementById('packageList').innerHTML = html || '<p>No packages uploaded yet.</p>';
+    })
+    .catch(() => {
+        document.getElementById('packageList').innerHTML = '<p>No packages uploaded yet.</p>';
+    });
+</script>
+</body>
+</html>
